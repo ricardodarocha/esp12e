@@ -17,6 +17,8 @@ Projeto2 - Wifi, Sensor de Temperatura
 
 Projeto 3 - Recortes
 
+Projeto 4 - Display 7Seg Arduino https://wokwi.com/projects/481359749329794049
+
 ## Links
 
 LCD Crystal e LCD I2C 
