@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "author": "Ricardo da Rocha",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 103.94,
+      "left": 214.9,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 191.9,
+      "left": 61.1,
+      "rotate": 90,
+      "attrs": { "color": "blue", "xray": "1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r12",
+      "top": 110.4,
+      "left": 76.25,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 191.9,
+      "left": 3.5,
+      "rotate": 90,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 110.4,
+      "left": 18.65,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": -21.2, "left": 566.4, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo2", "top": 180.4, "left": 566.4, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc1", "top": -124.04, "left": 508.8, "attrs": {} },
+    { "type": "wokwi-gnd", "id": "gnd1", "top": -115.2, "left": 537, "rotate": 180, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 92.4, "left": 426.2, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 187.2,
+      "left": 421.85,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "r12:1", "red", [ "v-19.05", "h-28.8", "v-172.8", "h422.4" ] ],
+    [ "r12:2", "btn1:1.l", "red", [ "h0" ] ],
+    [ "esp:3V3", "r1:1", "red", [ "v-191.85", "h-297.6" ] ],
+    [ "r1:2", "btn2:1.l", "red", [ "h0" ] ],
+    [ "esp:GND.3", "btn2:2.r", "black", [ "v86.4", "h-259.2", "v-9.6" ] ],
+    [ "vcc1:VCC", "servo1:V+", "red", [ "v134.4", "h38.4" ] ],
+    [ "servo2:V+", "vcc1:VCC", "red", [ "h0" ] ],
+    [ "servo1:GND", "gnd1:GND", "black", [ "h-19.2", "v-105.6" ] ],
+    [ "gnd1:GND", "servo2:GND", "black", [ "v0" ] ],
+    [ "servo2:PWM", "esp:14", "violet", [ "h-57.6", "v-191.8", "h-259.2" ] ],
+    [ "servo1:PWM", "esp:12", "violet", [ "h0" ] ],
+    [ "esp:19", "btn2:1.r", "green", [ "v76.8", "h-230.4" ] ],
+    [ "btn1:2.r", "esp:16", "green", [ "v67.4", "h153.4" ] ],
+    [ "esp:GND.1", "btn1:1.r", "black", [ "v-115.05", "h-76.8", "v259.2", "h-19.2" ] ],
+    [ "led1:A", "r2:1", "green", [ "v0" ] ],
+    [ "esp:GND.2", "r2:2", "black", [ "v86.4", "h105.6" ] ],
+    [ "led1:C", "esp:D0", "cyan", [ "v220.8", "h-258.8" ] ]
+  ],
+  "dependencies": {}
+}
