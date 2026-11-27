@@ -18,8 +18,10 @@ Projeto2 - Wifi, Sensor de Temperatura
 Projeto 3 - Recortes
 
 Projeto 4 - Display 7Seg Arduino https://wokwi.com/projects/481359749329794049
+
 Projeto 41 - Display 7Seg ESP12E https://wokwi.com/projects/481222475288053761
 
+![](led7segESP12E.PNG)
 
 ## Links
 
