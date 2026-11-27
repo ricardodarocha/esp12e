@@ -123,7 +123,7 @@ void moverAsas() {
     tempoAnteriorServo = tempoAtual;
     anguloAtual += direcao;
 
-    // Movimento espelhado exatamente como no seu código
+    // Movimento espelhado 
     servo1.write(anguloAtual);
     servo2.write(45 - anguloAtual);
 
